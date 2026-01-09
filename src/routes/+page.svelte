@@ -21,6 +21,10 @@
 
     $: total = ticket.reduce((sum, p) => sum + p.price, 0);
 
+    function removeProduct(index: number) {
+		ticket = ticket.filter((_, i) => i !== index);
+	}
+
 </script>
 
 <h1>Frutería - Sistema de Ticket</h1>
@@ -28,10 +32,9 @@
 <div>
 	<h2>Productos Disponibles</h2>
 	{#each products as product}
-		<button on:click={() => addProduct(product)} style="border: 1px solid #333; padding: 8px; margin: 4px; cursor: pointer;">
+		<button on:click={() => addProduct(product)} style="border: 1px solid; padding: 8px; margin: 4px; cursor: pointer;">
 			{product.name} - {product.price.toFixed(2)}€
 		</button>
-		<br />
 	{/each}
 </div>
 
@@ -41,6 +44,7 @@
     	{#each ticket as item, index}
     		<li>
     			{item.name} - €{item.price.toFixed(2)}
+                <button on:click={() => removeProduct(index)} style= "cursor: pointer">❌</button>
     		</li>
     	{/each}
     </ul>
