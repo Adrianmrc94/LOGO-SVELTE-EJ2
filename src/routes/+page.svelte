@@ -19,6 +19,8 @@
 		ticket = [...ticket, product];
 	}
 
+    $: total = ticket.reduce((sum, p) => sum + p.price, 0);
+
 </script>
 
 <h1>Frutería - Sistema de Ticket</h1>
@@ -38,8 +40,10 @@
     <ul>
     	{#each ticket as item, index}
     		<li>
-    			{item.name} - €{item.price}
+    			{item.name} - €{item.price.toFixed(2)}
     		</li>
     	{/each}
     </ul>
 </div>
+
+<h3>Total: €{total.toFixed(2)}</h3>
